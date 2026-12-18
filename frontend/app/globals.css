@@ -1,0 +1,72 @@
+@import "tailwindcss";
+:root {
+  --paper: #fffef9;
+  --ink: #102f27;
+  --muted: #50645d;
+  --primary: #006744;
+  --soft: #edf4ec;
+  --line: #d6ded7;
+  --danger: #a73426;
+}
+.dark {
+  --paper: #101e1a;
+  --ink: #f5faf4;
+  --muted: #b5c9c0;
+  --primary: #84e2af;
+  --soft: #21362e;
+  --line: #40544c;
+  --danger: #ffa493;
+}
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-primary: var(--primary);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-danger: var(--danger);
+}
+@theme {
+  --color-sun: #ffcf58;
+  --radius-feature: 28px;
+  --shadow-float: 0 16px 60px #102f2726;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans Variable", sans-serif;
+}
+button,
+a {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
+}
+.wrap {
+  width: min(90%, 1200px);
+  margin: auto;
+}
+.display {
+  font-family: "DM Serif Display", serif;
+  font-style: italic;
+  color: var(--primary);
+}
+.dark .moon,
+html:not(.dark) .sun {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

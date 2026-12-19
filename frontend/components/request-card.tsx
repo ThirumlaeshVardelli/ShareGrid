@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { Card, Badge } from "./ui/surfaces";
 import Image from "next/image";
 import { Bookmark, ArrowUpRight, MapPin } from "lucide-react";
 import type { Need } from "@/lib/catalog";
@@ -16,17 +16,13 @@ export function RequestCard({
 }) {
   const { groupName, title, area, quantity, category, details } = item;
   return (
-    <motion.article
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      className="relative group"
-    >
+    <Card>
       <Modal
         title={title}
         description={groupName + " · " + area}
         trigger={
-          <button className="text-left w-full rounded-2xl">
-            <div className="relative aspect-[1.65] overflow-hidden rounded-2xl bg-soft">
+          <button className="text-left w-full rounded-card">
+            <span className="block relative aspect-[1.65] overflow-hidden rounded-card bg-soft">
               <Image
                 unoptimized
                 fill
@@ -34,11 +30,9 @@ export function RequestCard({
                 src={`/${photos[category]}.jpg`}
                 className="object-cover group-hover:scale-105 transition duration-500"
               />
-              <span className="absolute top-4 left-4 bg-paper rounded-full py-1.5 px-3 font-semibold text-sm">
-                {category}
-              </span>
-            </div>
-            <span className="mt-4 flex items-center justify-between font-bold text-[22px] tracking-tight">
+              <Badge className="absolute top-4 left-4">{category}</Badge>
+            </span>
+            <span className="mt-4 flex items-center justify-between font-bold text-card tracking-tight">
               {title}
               <ArrowUpRight />
             </span>
@@ -65,6 +59,6 @@ export function RequestCard({
       >
         <Bookmark fill={saved ? "currentColor" : "none"} />
       </Button>
-    </motion.article>
+    </Card>
   );
 }

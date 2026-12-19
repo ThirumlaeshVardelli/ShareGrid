@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
-for (const width of [375, 768, 1440]) {
+for (const width of [320, 375, 768, 1280, 1440, 1920]) {
   test("discovery at " + width, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
+    await page.setViewportSize({ width, height: width === 1280 ? 720 : 900 });
     await page.goto("/");
     const cards = page.getByRole("article");
     await expect(cards).toHaveCount(3);
@@ -41,7 +41,7 @@ for (const width of [375, 768, 1440]) {
     await expect(card).toBeFocused();
     await page.getByLabel("Save School notebooks").click();
     await page.reload();
-    await page.getByLabel("Saved requests (1)").click();
+    await page.getByRole("link", { name: "Saved requests (1)" }).click();
     await expect(cards).toHaveCount(1);
     await page.getByLabel("Save School notebooks").click();
     await expect(page.getByText("No saved requests yet.")).toBeVisible();

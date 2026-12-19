@@ -21,6 +21,6 @@ class CatalogTest {
         mvc.perform(get(path)).andExpect(status().isOk())
             .andExpect(jsonPath("$[0].id").value("rice"));
         mvc.perform(post(path)).andExpect(status().isForbidden());
-        mvc.perform(get("/api/v1/private")).andExpect(status().isForbidden());
+        mvc.perform(get("/api/v1/private")).andExpect(status().isUnauthorized());
     }
 }

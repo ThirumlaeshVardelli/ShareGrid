@@ -27,6 +27,14 @@
   --color-danger: var(--danger);
 }
 @theme {
+  --text-section: clamp(2rem, 3.6vw, 3rem);
+  --text-section--line-height: 1.1;
+  --text-card: 1.375rem;
+  --text-hero: clamp(3rem, 7.25vw, 6.5rem);
+  --spacing-control: 2.75rem;
+  --spacing-panel: 1.5rem;
+  --radius-card: 1rem;
+  --font-editorial: "DM Serif Display", serif;
   --color-sun: #ffcf58;
   --radius-feature: 28px;
   --shadow-float: 0 16px 60px #102f2726;
@@ -49,7 +57,7 @@ a {
   margin: auto;
 }
 .display {
-  font-family: "DM Serif Display", serif;
+  font-family: var(--font-editorial);
   font-style: italic;
   color: var(--primary);
 }
@@ -68,5 +76,32 @@ html:not(.dark) .sun {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+@utility field-control {
+  min-height: var(--spacing-control);
+  border: 1px solid var(--muted);
+  background-color: var(--paper);
+  border-radius: var(--radius-card);
+  padding: 0.625rem 1rem;
+  width: 100%;
+  min-width: 0;
+  &:hover {
+    border-color: var(--primary);
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+}
+@utility section-title {
+  font-size: var(--text-section);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  font-weight: 700;
+}
+@media (max-width: 359px) {
+  #brand svg {
+    display: none;
   }
 }

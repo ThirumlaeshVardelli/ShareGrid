@@ -49,7 +49,8 @@ class Security {
             .exceptionHandling(c -> c.authenticationEntryPoint((req,res,e) -> res.setStatus(401)))
             .authorizeHttpRequests(auth -> auth
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-                .requestMatchers(HttpMethod.GET,"/api/v1/demo/needs").permitAll()
+                .requestMatchers(HttpMethod.GET,"/api/v1/demo/needs","/api/v1/donations","/api/v1/donations/images/*").permitAll()
+                .requestMatchers("/api/v1/donations","/api/v1/donations/**").hasAnyRole("INDIVIDUAL_DONOR","BUSINESS_DONOR")
                 .requestMatchers(HttpMethod.POST,"/api/v1/auth/**").permitAll()
                 .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/v1/institution").hasRole("INSTITUTION_MANAGER")

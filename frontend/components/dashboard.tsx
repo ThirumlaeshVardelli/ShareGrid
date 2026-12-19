@@ -33,6 +33,7 @@ type Application = {
   evidence: string;
 };
 
+import { ContributionStats } from "./donations/market";
 export function Dashboard() {
   const query = useQuery({
     queryKey: ["profile"],
@@ -114,6 +115,8 @@ export function Dashboard() {
         role={user.role}
         links={{
           profile: "#profile",
+          donations: "/donations/mine",
+          surplus: "/donations/food",
           discover: "/#needs",
           saved: "/?saved=1#needs",
           institution: "#review",
@@ -156,6 +159,9 @@ export function Dashboard() {
             <strong className="ml-auto">{user.bookmarks.length}</strong>
             <ArrowUpRight />
           </a>
+          {["INDIVIDUAL_DONOR", "BUSINESS_DONOR"].includes(user.role) && (
+            <ContributionStats />
+          )}
           {(manager || admin) && (
             <section id="review" className="space-y-4">
               <h2 className="text-2xl font-bold break-words">

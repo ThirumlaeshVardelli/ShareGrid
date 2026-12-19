@@ -36,10 +36,10 @@ export function Modal({
               <X />
             </Button>
           </Dialog.Close>
-          <Dialog.Title className="font-bold text-3xl tracking-tight mr-8">
+          <Dialog.Title className="font-bold text-3xl tracking-tight mr-8 break-words">
             {title}
           </Dialog.Title>
-          <Dialog.Description className="my-4 text-muted">
+          <Dialog.Description className="my-4 text-muted break-words">
             {description}
           </Dialog.Description>
           {children}

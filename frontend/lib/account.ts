@@ -14,21 +14,28 @@ export class ApiError extends Error {
   }
 }
 let renewing: Promise<Response> | undefined;
-function request(path: string, method: string, data?: unknown) {
+function request(path: string, method: string, data?: unknown, key?: string) {
   return fetch("/api/v1/" + path, {
     method,
     cache: "no-store",
-    headers: { "Content-Type": "application/json", "X-ShareGrid": "1" },
-    body: data === undefined ? undefined : JSON.stringify(data),
-    signal: AbortSignal.timeout(15000),
+    headers: {
+      ...(data instanceof FormData
+        ? {}
+        : { "Content-Type": "application/json" }),
+      "X-ShareGrid": "1",
+      ...(key ? { "Idempotency-Key": key } : {}),
+    },
+    body: data instanceof FormData ? data : JSON.stringify(data),
+    signal: AbortSignal.timeout(data instanceof FormData ? 60000 : 15000),
   });
 }
 export async function api<T = void>(
   path: string,
   method = "GET",
   data?: unknown,
+  key?: string,
 ): Promise<T> {
-  let response = await request(path, method, data);
+  let response = await request(path, method, data, key);
   if (response.status === 401 && !path.startsWith("auth/")) {
     const refresh = async () => {
       if ((await request("me", "GET")).ok) return true;
@@ -40,7 +47,7 @@ export async function api<T = void>(
     const ok = navigator.locks
       ? await navigator.locks.request("sg-refresh", refresh)
       : await refresh();
-    if (ok) response = await request(path, method, data);
+    if (ok) response = await request(path, method, data, key);
   }
   if (!response.ok) throw new ApiError(response.status);
   return response.headers.get("content-type")?.includes("application/json")

@@ -24,10 +24,12 @@ export function ImageUpload({
   files,
   onChange,
   maxFiles = 5,
+  onBusy,
 }: {
   files: File[];
   onChange: (files: File[]) => void;
   maxFiles?: number;
+  onBusy?: (busy: boolean) => void;
 }) {
   const [error, setError] = useState("");
   const input = useRef<HTMLInputElement>(null);
@@ -46,6 +48,7 @@ export function ImageUpload({
     )
       return setError("Choose JPEG, PNG or WebP images up to 5 MB each.");
     setBusy(true);
+    onBusy?.(true);
     try {
       for (const file of batch) {
         const bitmap = await createImageBitmap(file);
@@ -56,6 +59,7 @@ export function ImageUpload({
       setError("An image could not be read. Choose another file.");
     } finally {
       setBusy(false);
+      onBusy?.(false);
     }
   }
   return (

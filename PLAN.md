@@ -3,7 +3,7 @@
 0. Inspect the repository and define architecture and review gates.
 1. Completed. Establish visual standards, responsive components, navigation and landing experience with a read-only API.
 2. Completed locally. Integrate PostgreSQL/PostGIS, Flyway, registration, email verification, login, recovery, rotating JWTs, protected profiles, six role workspaces, persistent bookmarks and institution review.
-3. Build donation CRUD, uploads, expiry and pickup windows with donor, business and recipient workspaces.
+3. Completed locally. Manage donor listings, uploads, handovers, expiry and pickup windows. Provide public discovery and personal contribution statistics.
 4. Extend review with private document uploads and add institutional profiles, a directory and manager-owned requirements.
 5. Match offers deterministically. Test concurrent pooling, duplicate requests and cancellation recovery.
 6. Add Google Maps JavaScript clusters, Places autocomplete, custom markers and surplus pinning, PostGIS proximity, list filters and surplus safety checks through handoff.
@@ -28,3 +28,10 @@
 - Check pending, rejection, correction, approval and audited decisions. Keep production administrator provisioning operator-controlled.
 - Exercise the production frontend and local Mailpit in Edge and Firefox. Review role selection, account forms and mobile layouts with keyboard and axe checks.
 - Keep the neighborhood list usable without Maps configuration. Implement provider adapters with quota and spend controls in phases 6 and 7.
+
+## Phase 3 acceptance criteria
+
+- Validate ownership, inventory, time windows, food declarations, private fields and bounded image decoding.
+- Verify duplicate retries, competing edits, concurrent handovers and expiry processing in PostgreSQL.
+- Exercise publishing, gallery navigation, editing, split pickups, cancellation, full collection, history, statistics and anonymous discovery in both supported browsers.
+- Retain the existing dashboard and sample request flows. Keep reservations, institutional requirements and delivery assignments in their planned phases.

@@ -2,7 +2,16 @@
 
 Give More. Waste Less. Connect Communities.
 
-ShareGrid supports accounts, profiles, institution review and persistent bookmarks. The discovery catalog still contains three clearly labeled Bengaluru examples. No donations are collected. Account records are real local database entries.
+ShareGrid supports accounts, profiles, institution review, bookmarks and real donation listings. The three sample Bengaluru requests on the home page are a separate demonstration. No reservations, matching or delivery dispatch are enabled.
+
+## Review Phase 3
+
+- [Browse donations](http://127.0.0.1:3000/donations) without signing in. Search by title, description, area or category. Filter by category or current pickup availability. Six listings appear per page.
+- Register an individual or business donor and use Mailpit to verify your email. Sign in and open [My donations](http://127.0.0.1:3000/donations/mine), [New donation](http://127.0.0.1:3000/donations/new) or [Share surplus food](http://127.0.0.1:3000/donations/food).
+- Use whole quantities. Enable partial pickup before recording smaller handovers. Time inputs use the browser timezone. Nonperishable listings expire at pickup close. Food and grocery pickup must close by the donor-provided deadline. Prepared food requires a preparation time. A food deadline can be shortened after publication. Donors attest to suitability. ShareGrid cannot independently inspect food.
+- Include up to five photos. Leave addresses and contact details out of public text and images. Enter them in the private pickup fields. Only the owner can open the directions link, which shares the destination with Google when clicked.
+- Edit an active listing, record a pickup after it opens, or cancel the remaining quantity. A full pickup completes the donation. Closed entries stay in your history. Statistics count distinct listings with a recorded handover, including partial ones.
+- The donation list may be empty on first launch. Browser tests use labeled local QA accounts, close test donations and leave their owner history intact.
 
 ## Local setup
 
@@ -43,11 +52,11 @@ Sign back in at /auth/login. Check registration evidence against the issuing aut
 
 ## Deployment configuration
 
-Set DB_URL, DB_USER, DB_PASSWORD, JWT_SECRET (at least 32 random bytes), APP_ORIGIN (HTTPS origin without trailing slash), SMTP_HOST, SMTP_PORT, MAIL_FROM and Spring mail credentials through environment secrets. Use SPRING_MAIL_USERNAME, SPRING_MAIL_PASSWORD and SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH=true for authenticated SMTP. Production requires STARTTLS and secure cookies. Keep the API behind the same origin. A gateway should enforce request-size and rate limits. See ARCHITECTURE.md for map key setup and quotas. No Google services are called in this phase.
+Set DB_URL, DB_USER, DB_PASSWORD, JWT_SECRET (at least 32 random bytes), APP_ORIGIN (HTTPS origin without trailing slash), SMTP_HOST, SMTP_PORT, MAIL_FROM and Spring mail credentials through environment secrets. Use SPRING_MAIL_USERNAME, SPRING_MAIL_PASSWORD and SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH=true for authenticated SMTP. Production requires STARTTLS and secure cookies. Keep the API behind the same origin. A gateway should enforce request-size and rate limits. See ARCHITECTURE.md for map key setup and quotas. No embedded Google APIs are loaded in this phase.
 
 ## Verification
 
-Stop any previous API process before packaging on Windows so it releases the JAR. The Maven package step includes PostgreSQL migration, session, institution and access tests. Stop the frontend dev server and keep the demo API running. In frontend run the following.
+Stop any previous API process before packaging on Windows so it releases the JAR. The Maven package step includes PostgreSQL migration, session, institution, donation, concurrency, upload and access tests. Stop the frontend dev server and keep the demo API running. In frontend run the following.
 
 ```powershell
 npm.cmd run build
@@ -63,7 +72,7 @@ Local demo photography comes from Pexels [volunteers](https://www.pexels.com/pho
 
 ## Frontend foundation
 
-Use category, neighborhood and text filters together. Saved requests persist in this browser. Clear saved removes all local bookmarks after confirmation. The demo has three requests. Pagination appears above six results and is exercised with an expanded response in tests only.
+Use category, neighborhood and text filters together. Saved requests persist in this browser. Clear saved removes all local bookmarks after confirmation. The sample needs demo has three requests. Its pagination appears above six results and is exercised with an expanded response in tests only.
 
 Shared controls live under frontend/components/ui. See DESIGN.md for the public APIs and layout rules. Role layouts and image selection are tested in an isolated browser fixture with no public route. They provide no account access or file storage.
 

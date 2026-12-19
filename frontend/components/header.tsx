@@ -67,7 +67,10 @@ export function Header({
           <a href="#needs" onClick={() => show(false)}>
             Explore needs
           </a>
-          <a href="#guide">How it works</a>
+          <a href="/donations">Donations</a>
+          <a href="#guide" className="md:hidden lg:block">
+            How it works
+          </a>
           <a
             className="text-primary"
             href={signedIn ? "/account" : "/auth/login"}

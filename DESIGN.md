@@ -28,3 +28,9 @@ Keep the keyboard-accessible neighborhood list functional without Google credent
 Use the local volunteer photograph and a compact mobile banner on the two-step join flow. Present the five public roles as named buttons with short descriptions. Restore heading focus between steps. The email link screens require explicit confirmation. Password visibility toggles must keep accessible names and keyboard focus.
 
 The account page uses the role navigation and current API profile. Show only working destinations. Reviewers see pending submissions and confirmations. Managers see status and can correct a rejected reference. Show the actual account bookmark count and an editable display name across roles. Reserve delivery queues and donation metrics for their respective phases.
+
+## Donation management
+
+Keep discovery separate from the sample needs catalog. Pair a compact editorial hero with item and neighborhood search, an open-now filter and category buttons. Prefer actual donor photos. Show a category icon when no image exists. Public cards open a keyboard-accessible photo gallery and pickup window. Only owners see the private address, contact and external directions link.
+
+The regular form proceeds through category, details, pickup and review. Quick surplus combines details and pickup before review. Move focus to each step heading, label dates in local time and respect reduced motion. Distinguish the private pickup group from public neighborhood data. Keep full-size targets and single-column controls on phones. Owner pages pair the gallery with a handover form and reverse chronological timeline. Statistics count listings without adding incompatible units.
